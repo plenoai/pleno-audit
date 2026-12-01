@@ -13,9 +13,9 @@
   },
   "dependencies": {
     "libztbs": "workspace:*",
-    "lucide-preact": "^1.64.0",
-    "motion": "^14.7.1",
-    "preact": "^11.1.1"
+    "lucide-preact": "^1.83.0",
+    "motion": "^14.14.0",
+    "preact": "^11.2.0"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
