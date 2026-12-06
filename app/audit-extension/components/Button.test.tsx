@@ -53,7 +53,7 @@ describe("Button", () => {
       h(Button, { variant: "ghost" }, "Ghost")
     );
     const button = container.querySelector("button");
-    expect(button?.style.background).toBe("transparent");
+    expect(button?.style.backgroundColor).toBe("transparent");
   });
 
   it("applies size styles correctly", () => {
