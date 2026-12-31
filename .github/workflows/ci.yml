@@ -16,6 +16,7 @@ permissions:
 jobs:
   test:
     name: Test
+    timeout-minutes: 30
     runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -45,11 +46,16 @@ jobs:
 
   lint:
     name: Lint
+    timeout-minutes: 30
     runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - uses: sisaku-security/sisakulint-action@36653de2deae4d2e95f777fce3e3b10f9493180e  # v1.0.1
+        with:
+          version: "0.3.8"
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
@@ -60,14 +66,19 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run oxlint
-        run: pnpm lint
-
-      - name: Check unsafe spread patterns
-        run: bash .github/scripts/check-unsafe-spread.sh
+      - name: Run oxlint and check unsafe spread patterns
+        shell: bash
+        run: |
+          pnpm lint &
+          lint_pid=$!
+          status=0
+          bash .github/scripts/check-unsafe-spread.sh || status=1
+          wait "$lint_pid" || status=1
+          exit "$status"
 
   build:
     name: Build
+    timeout-minutes: 30
     runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -94,6 +105,7 @@ jobs:
 
   test-ui:
     name: UI Tests
+    timeout-minutes: 30
     runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -120,6 +132,7 @@ jobs:
 
   typecheck:
     name: Typecheck
+    timeout-minutes: 30
     runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -143,6 +156,7 @@ jobs:
 
   fuzz:
     name: Fuzzing Tests
+    timeout-minutes: 30
     runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
