@@ -177,3 +177,15 @@ jobs:
 
       - name: Run property-based tests
         run: pnpm vitest run '.property.'
+
+  quality-gate:
+    if: always()
+    needs: [test, lint, build, test-ui, typecheck, fuzz]
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require all six jobs to succeed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: test "$RESULTS" = "success success success success success success"
