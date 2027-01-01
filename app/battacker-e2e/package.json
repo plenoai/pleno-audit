@@ -16,9 +16,9 @@
     "libztbs": "workspace:*"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
-    "playwright": "^1.65.1",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "@playwright/test": "^1.66.1",
+    "playwright": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }

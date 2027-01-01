@@ -129,10 +129,10 @@ export function initInjectionHooks(emitSecurityEvent: SharedHookUtils["emitSecur
 
     if (typeof WebAssembly.compile === "function") {
       const originalCompile = WebAssembly.compile;
-      WebAssembly.compile = function (bytes: BufferSource): Promise<WebAssembly.Module> {
-        const byteLength = bytes instanceof ArrayBuffer
-          ? bytes.byteLength
-          : (bytes as ArrayBufferView).byteLength;
+      WebAssembly.compile = function (
+        ...args: Parameters<typeof WebAssembly.compile>
+      ): Promise<WebAssembly.Module> {
+        const { byteLength } = args[0];
         if (byteLength > WASM_SIZE_THRESHOLD) {
           deferEmit(emitSecurityEvent, "__WASM_EXECUTION_DETECTED__", {
             method: "compile",
@@ -142,7 +142,7 @@ export function initInjectionHooks(emitSecurityEvent: SharedHookUtils["emitSecur
             pageUrl: location.href,
           });
         }
-        return originalCompile(bytes);
+        return originalCompile(...args);
       };
     }
   }
