@@ -13,13 +13,13 @@
   },
   "dependencies": {
     "libztbs": "workspace:*",
-    "lucide-preact": "^1.83.0",
+    "lucide-preact": "^1.96.0",
     "motion": "^15.0.3",
-    "preact": "^11.2.0"
+    "preact": "^11.3.0"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "wxt": "^0.21.5"
   }
 }
