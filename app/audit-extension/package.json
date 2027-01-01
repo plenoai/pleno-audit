@@ -14,7 +14,7 @@
   "dependencies": {
     "libztbs": "workspace:*",
     "lucide-preact": "^1.83.0",
-    "motion": "^14.14.0",
+    "motion": "^15.0.3",
     "preact": "^11.2.0"
   },
   "devDependencies": {
