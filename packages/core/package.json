@@ -144,7 +144,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@huggingface/transformers": "^4.3.2"
+    "@huggingface/transformers": "^4.4.0"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"
