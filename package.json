@@ -53,7 +53,7 @@
     "@types/chrome": "^0.3.9",
     "@vitest/coverage-v8": "^5.1.2",
     "concurrently": "^10.0.7",
-    "fast-check": "^4.11.0",
+    "fast-check": "^5.0.1",
     "jsdom": "^31.0.1",
     "oxlint": "^1.95.0",
     "tsup": "^9.0.0",
